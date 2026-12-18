@@ -1,0 +1,11 @@
+Gestión Comercial 2026 - Hotel Palacio Paz
+
+Para subirlo a GitHub Pages:
+1. Crear un repositorio nuevo en GitHub.
+2. Subir TODOS estos archivos a la raíz del repositorio (index.html tiene que quedar afuera de cualquier carpeta).
+3. En el repositorio: Settings > Pages > Branch "main" > carpeta "/ (root)" > Save.
+4. Al rato queda publicado en https://USUARIO.github.io/NOMBRE-DEL-REPO/
+
+Para probarlo en la computadora: abrir index.html con doble clic (necesita internet para cargar los gráficos y las tipografías).
+
+Importante: GitHub Pages gratuito es público. La presentación tiene nombres de clientes y montos de grupos. Conviene consultarlo con la dirección antes de publicarla, o usar un repositorio privado (Pages en privado requiere plan pago).

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión Comercial 2026</title>
+<meta name="claude:search" content="Presentación interactiva de resultados comerciales anuales de un hotel: producción mes a mes, segmentos, cuentas corporativas, agencias de viaje, grupos y site inspections. Se recorre como un deck de slides y cada dato se abre en un panel lateral para profundizar nivel por nivel. Estilo minimalista y moderno, con tarjetas redondeadas, fondo blanco y acentos azules. Informe anual de ventas, year in review.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<aside class="rail" id="rail">
+  <div class="brand">
+    <div class="mono" id="mono"></div>
+    <div class="brand-name" id="brand-name"></div>
+  </div>
+  <ol class="index" id="index"></ol>
+  <div class="rail-foot" id="rail-foot"></div>
+</aside>
+
+<button class="rail-toggle" id="rail-toggle" type="button" aria-label="Abrir o cerrar el menú" title="Menú"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg></button>
+
+<main class="stage" id="stage"></main>
+
+<div class="controls">
+  <div class="progress"><span id="progress-bar"></span></div>
+  <div class="ctrl-row">
+    <span class="count" id="count"></span>
+    <div>
+      <button class="nav-btn" id="prev">← Anterior</button>
+      <button class="nav-btn" id="next">Siguiente →</button>
+    </div>
+  </div>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Detalle">
+  <header class="sheet-top">
+    <button class="icon-btn" id="sheet-back" aria-label="Volver">←</button>
+    <nav class="crumbs" id="crumbs"></nav>
+    <button class="icon-btn" id="sheet-close" aria-label="Cerrar">×</button>
+  </header>
+  <div class="sheet-body" id="sheet-body"></div>
+</section>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script>
+(() => {
+  const b = document.getElementById('rail-toggle'); if (!b) return;
+  b.addEventListener('click', () => {
+    document.body.classList.toggle('rail-off');
+    b.setAttribute('aria-expanded', String(!document.body.classList.contains('rail-off')));
+    [0, 60, 400].forEach(t => setTimeout(() => { window.dispatchEvent(new Event('resize')); if (window.__refit) window.__refit(); }, t));
+  });
+})();
+</script>
+</body>
+</html>
